@@ -1,0 +1,23 @@
+const tiers=['普通 Common','精良 Uncommon','稀有 Rare','极品 Apex'];
+function tier(id){if(typeof maxItems!=='undefined'&&maxItems===5)return id===0?3:id===1?2:id===2?1:0;const k=id%20;return k<2?3:k<7?2:k<10?1:0}
+// CryptoPunks 官方头像：合约编号 0-9999 -> punk1.png ~ punk10000.png
+// 渐进增强：默认先显示本地猴子图（永不空白），官方图加载成功后无缝切换过去
+const PUNK_BASE='https://www.cryptopunks.app/images/cryptopunks/';
+function portrait(id){
+  const p=document.createElement('div');
+  const k=id%48;
+  const artClass='art-'+(k%16)+(k>=32?' series-b':k>=16?' series-a':'');
+  p.className='portrait '+artClass; // 先显示本地猴子，避免加载期空白
+  p.setAttribute('role','img');
+  p.setAttribute('aria-label','CryptoPunk #'+(id+1));
+  const num=id+1, url=PUNK_BASE+'punk'+num+'.png';
+  const probe=new Image();
+  probe.onload=function(){
+    // 官方图可用：切到 punk 样式（图片已在缓存，背景立即显示）
+    p.className='portrait punk-portrait';
+    p.style.setProperty('--punk-src','url("'+url+'")');
+    p.setAttribute('aria-label','CryptoPunk #'+num);
+  };
+  probe.src=url;
+  return p;
+}

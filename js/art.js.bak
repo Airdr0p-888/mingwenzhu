@@ -1,0 +1,3 @@
+const tiers=['普通 Common','精良 Uncommon','稀有 Rare','极品 Apex'];
+function tier(id){if(typeof maxItems!=='undefined'&&maxItems===5)return id===0?3:id===1?2:id===2?1:0;const k=id%20;return k<2?3:k<7?2:k<10?1:0}
+function portrait(id){const p=document.createElement('div');const k=id%48;p.className='portrait art-'+(k%16)+(k>=32?' series-b':k>=16?' series-a':'');p.setAttribute('role','img');p.setAttribute('aria-label','手绘风格猿猴 #'+id);return p}

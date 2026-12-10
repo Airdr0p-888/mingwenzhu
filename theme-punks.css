@@ -1,0 +1,121 @@
+/* ============================================================
+   CRYPTOPUNKS · 像素赛博朋克主题覆盖层
+   加载顺序：qbba.css / triptych.css / footer.css 之后
+   仅覆盖全局风格（字体/圆角/边框/强调），不覆盖已映射的具体颜色
+   ============================================================ */
+
+/* 主题变量：暗黑底 + 品红霓虹 + 青色点缀 */
+:root{
+  --mint:#ff2d78;          /* 原主题绿 -> 品红强调 */
+  --yellow:#00e5ff;        /* 原黄 -> 青色 */
+  --paper:#0e1116;
+  --white:#161b22;
+  --ink:#e6edf3;          /* 主文字色（原主题语义） */
+  --fg:#e6edf3;
+  --line:#30374a;
+  --punk-pink:#ff2d78;
+  --punk-cyan:#00e5ff;
+  --punk-dim:#8b949e;
+  --radius:4px;            /* 硬朗小圆角，像素风 */
+  color-scheme:dark;
+}
+
+/* 像素/等宽字体：标题与数字用等宽体，营造 terminal 感 */
+body{
+  font-family:"Courier New",Consolas,"Microsoft YaHei",monospace!important;
+  color:var(--fg)!important;
+  background-color:var(--paper)!important;
+  background-image:
+    linear-gradient(rgba(255,45,120,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.025) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+/* 顶部网络条：原主题用 --ink 做深色背景，这里改为深色底 + 浅字 */
+.network-strip{background:#0e1116!important;color:var(--fg)!important}
+.network-strip a{color:var(--punk-cyan)!important}
+.strip-inner>span:last-child{color:#9aa4b2!important}
+/* 原主题用 --ink 做深色背景的按钮，改为品红/青 */
+.unwrap-button,.terminal-button.unwrap-button,.sell-button{background:transparent!important}
+/* 导航栏收紧，防止等宽字体下"自主部署"换行 */
+.qb-header nav{font-size:12px!important}
+.qb-header nav a{white-space:nowrap!important;display:inline-block!important}
+.qb-brand>span:last-child{white-space:nowrap!important;font-size:18px!important}
+h1,h2,h3,.eyebrow,.section-heading h2,.mint-editorial h2,.ftr-brand h2{
+  font-family:"Courier New",Consolas,"Microsoft YaHei",monospace;
+  letter-spacing:0;
+}
+h2{letter-spacing:-1px}
+
+/* 像素硬边框 + 霓虹描边 */
+.panel-line,.launch-panel,.progress-panel,.surface,.mechanism-card,.terminal-readout,.qb-section,.card{
+  border:1px solid var(--line)!important;
+  box-shadow:0 0 0 1px rgba(255,45,120,.06);
+}
+
+/* 按钮：品红主按钮、青色描边、像素硬边 */
+.btn-amber,.btn-primary,.qbba-social,.terminal-button.claim-button{
+  background:var(--punk-pink)!important;
+  color:#fff!important;
+  border:1px solid var(--punk-pink)!important;
+  border-radius:2px!important;
+  box-shadow:3px 3px 0 rgba(255,45,120,.28)!important;
+  font-weight:700!important;
+}
+.btn-amber:hover,.btn-primary:hover{box-shadow:4px 4px 0 rgba(255,45,120,.45)!important;filter:brightness(1.12)!important}
+.token-button,.unwrap-button,.terminal-button.unwrap-button{
+  background:var(--punk-pink)!important;color:#fff!important;border-color:var(--punk-pink)!important;
+}
+.wrap-button,.terminal-button.wrap-button,.approve-button{
+  background:transparent!important;color:var(--punk-cyan)!important;border-color:var(--punk-cyan)!important;
+}
+.buy-button,.terminal-button.buy-button{background:var(--punk-pink)!important;color:#fff!important;border-color:var(--punk-pink)!important}
+.sell-button,.terminal-button.sell-button{background:transparent!important;color:var(--punk-cyan)!important;border-color:var(--punk-cyan)!important}
+
+/* 强调文字：原绿字 -> 品红/青 */
+.strip-inner>span:first-child,.terminal-yellow,.terminal-green,.stat strong,.pill{
+  color:var(--punk-cyan)!important;
+}
+h2 strong,.gold,.pill:not(.off){color:var(--punk-pink)!important}
+
+/* 数字/报价终端：等宽 + 青色 */
+.terminal-readout strong,.quote-result strong,.readout strong,.mint-price strong{
+  font-family:"Courier New",Consolas,monospace!important;
+}
+
+/* 头像容器：像素方块边框 */
+.portrait{image-rendering:pixelated;border-radius:2px!important}
+.brain-ape,.ftr-ape-card,.hero-card{border-radius:2px!important;box-shadow:4px 4px 0 rgba(255,45,120,.25)!important}
+/* 图鉴卡片：原 white 关键字背景 -> 深色卡面（映射脚本只处理了 #hex） */
+.ape-card{background:#161b22!important;border-color:#30374a!important;color:var(--fg)!important}
+.ape-card:hover{border-color:var(--punk-pink)!important;box-shadow:0 8px 20px rgba(255,45,120,.2)!important}
+.ape-card .caption,.ape-card small{color:#9aa4b2!important}
+.ape-card .tier-label,.ape-card .card-par{background:#212832!important;color:var(--punk-cyan)!important}
+/* 其余 white 关键字背景统一转深色 */
+.punk-portrait{background-color:#0e1116!important}
+
+/* 页脚：暗黑 + 品红顶边 */
+.club-footer.footer-v2{border-top:3px solid var(--punk-pink)!important}
+.ftr-brand h2 span,.ftr-spark,.ftr-logo small{color:var(--punk-cyan)!important}
+.ftr-cta{border-color:var(--punk-pink)!important;color:var(--punk-pink)!important}
+
+/* ---- 部署页 deploy.html 专用覆盖（它有自己的内联变量与浅色卡片） ---- */
+:root{--ok:#00e5ff;--bad:#ff5c9d;--warn:#ff2d78;--panel:#161b22;--line:#30374a}
+.card{background:#161b22!important;border:1px solid #30374a!important;color:var(--fg)!important}
+.card h2,.card label,.card .sub{color:var(--fg)!important}
+.card .note,.card .v{color:#9aa4b2!important}
+.card .note{background:#161b22!important;border-left:3px solid var(--punk-cyan);color:#9aa4b2!important}
+.card .note.bad,.card .note.warn{background:#1a151f!important;border-left-color:var(--punk-pink)!important;color:#ffb3cf!important}
+.card .note.good,.card .note.s{background:#111d1f!important;border-left-color:var(--punk-cyan)!important}
+.card input,.card select{
+  background:#0e1116!important;color:var(--fg)!important;border:1px solid #30374a!important;
+}
+.card .kv{background:#0e1116!important}
+.card .k{color:#8b949e!important}
+.btn-ghost{background:transparent!important;color:var(--punk-cyan)!important;border-color:var(--punk-cyan)!important}
+.deploy-page a,.card a{color:var(--punk-cyan)!important}
+
+/* 滚动条 */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0e1116}
+::-webkit-scrollbar-thumb{background:#30374a;border:2px solid #0e1116}
+::-webkit-scrollbar-thumb:hover{background:var(--punk-pink)}

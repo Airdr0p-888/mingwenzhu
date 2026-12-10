@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges">
+<rect width="24" height="24" fill="#0e1116"/>
+<rect x="1" y="1" width="22" height="22" fill="none" stroke="#ff2d78" stroke-width="2"/>
+<!-- 像素朋克头像：肤色 -->
+<rect x="7" y="5" width="10" height="13" fill="#dfc69e"/>
+<rect x="6" y="8" width="1" height="7" fill="#b99c70"/>
+<rect x="17" y="8" width="1" height="7" fill="#b99c70"/>
+<!-- 头发（品红） -->
+<rect x="7" y="4" width="10" height="3" fill="#ff2d78"/>
+<rect x="6" y="5" width="1" height="2" fill="#ff2d78"/>
+<rect x="17" y="5" width="1" height="2" fill="#ff2d78"/>
+<!-- 墨镜（青） -->
+<rect x="8" y="10" width="8" height="2" fill="#00e5ff"/>
+<rect x="9" y="10" width="2" height="1" fill="#0e1116"/>
+<rect x="13" y="10" width="2" height="1" fill="#0e1116"/>
+<!-- 嘴 -->
+<rect x="10" y="15" width="4" height="1" fill="#191d21"/>
+</svg>
